@@ -1,90 +1,41 @@
-# Advanced Programming with Java
+<img src=".github/cover.svg" alt="Three Spring Boot backends: inventory, SuperShop and student housing" width="100%">
 
-This repository contains my coursework for the **Advanced Programming with Java** course, including two assignments and a final project built using Spring technologies.
+# Three Spring Boot backends
 
----
+Coursework for Advanced Programming with Java at AIUB. Each project goes a step further than the last, from an in-memory API to role-based security and SQL storage.
 
-## 📦 Assignment 1 — Inventory Management System (Spring Legacy)
+| Project | What it does | Built with |
+| --- | --- | --- |
+| [Inventory](assignment_1/Assignment%201) | Tracks stock, expiry dates and discounts, with a small web page | Spring Boot 2.7, Java 11 |
+| [SuperShop](assignment_2/assignment_2/SuperShop_Enhanced) | An online shop API with carts, orders and invoices | Spring Boot 3.5, Java 17, PostgreSQL |
+| [Student housing](project/Project/accommodation) | Room booking, reviews and room swaps for students | Spring Boot 3.5, Java 17, MySQL |
 
-- Developed an inventory system using Spring Legacy (XML configuration).
-- Managed products, categories, expiry dates, and discounts.
-- Generated reports for product stock and category-wise pricing.
+## Inventory
 
----
+Add products and see which are expiring or expired. Reports give stock value by category and discounted products. Data stays in memory, so there is no database to set up.
 
-## 🚀 Assignment 2 — Inventory Management System (Spring Boot)
+```bash
+cd "assignment_1/Assignment 1"
+mvn spring-boot:run
+```
 
-- Migrated Assignment 1 project to Spring Boot.
-- Integrated relational database for persistence.
-- Added Spring Security with admin/user roles.
-- Implemented wishlists, shopping carts, order history, and sales reports.
-- Added AOP-based logging saved in `app.log`.
+Then open `http://localhost:8080`.
 
----
+## SuperShop
 
-## 🏠 Student Accommodation Management System (Final Project)
+- Sign-in with JSON Web Tokens and separate admin and user roles
+- Wishlists that move into a cart, carts that become orders, and an invoice for each order
+- Admin reports for monthly sales, expiring stock and totals by category
+- Request logging through Spring AOP
 
-For my final project, I developed a **Student Accommodation Management System** using Spring Boot and related technologies.
+It needs a PostgreSQL database named `superShop-management`. Set your own login in `application.properties`, then run `mvn spring-boot:run`.
 
-### Description
+## Student housing
 
-This application helps students find and manage accommodations while allowing admins to manage listings and user activities.
+- Registration, sign-in, profile updates and password reset by email
+- Room availability and booking
+- Reviews with an average rating for each room
+- Room swap requests that can be approved or turned down
+- Accommodation history for each student
 
-### Technologies Used
-
-- **Spring Boot**  
-  - Built RESTful services with no XML configurations.
-  - Maintained layered architecture (Controller, Service, Repository).
-
-- **Spring Security (JWT)**  
-  - Implemented token-based authentication (JWT).
-  - Defined user roles (ADMIN and USER).
-  - Configured CORS for secure API access.
-
-- **Spring AOP**  
-  - Created logs for accessing controllers, services, and repositories.
-  - Logs include username, accessed methods, timestamps.
-  - All logs stored in `application.log`.
-
-- **Spring JDBC**  
-  - Used Spring JDBC for all database interactions.
-
-- **Version Control**  
-  - Managed the project in a private GitHub repository.
-  - Followed consistent commit practices (at least 25 commits).
-
-### Core Features & APIs
-
-- **Authentication & User Management:**
-  - User Registration & Login
-  - Password change and password recovery
-  - Profile view and update
-  - JWT token issuance and validation
-
-- **Domain-Specific Features:**
-  - Search available accommodations
-  - Booking management
-  - Payment records
-  - Manage reviews and ratings
-  - Admin CRUD operations for listings
-  - Admin user management
-  - View booking history
-  - Email notifications using JavaMailSender
-
----
-
-## 💻 Tech Stack
-
-- Java
-- Spring Boot
-- Spring Security (JWT)
-- Spring AOP
-- Spring JDBC
-- Maven / Gradle
-- SQL Database
-
----
-
-## Author
-
-- Md. Deniad Alam
+It uses Spring JDBC with MySQL. Create a database named `student_accommodation` and set your own login in `application.properties`. Email needs two environment variables, `MAIL_USERNAME` and `MAIL_PASSWORD`.
